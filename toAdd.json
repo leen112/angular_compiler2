@@ -1,0 +1,11 @@
+{
+  "id": 7,
+  "name": "بدلة رسمية رمادية",
+  "type": "بدلة",
+  "gender": "رجالي",
+  "image": "https://img.freepik.com/photos-gratuite/portrait-complet-bel-homme-affaires-succes_171337-18653.jpg?semt=ais_hybrid&w=740&q=80",
+  "description": "بدلة رسمية أنيقة مصنوعة من أفضل الأقمشة، مثالية للمناسبات والعمل.",
+  "price": 95000,
+  "rating": 4.9,
+  "stock": 10
+}

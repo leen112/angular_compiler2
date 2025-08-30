@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Generated Page </title>
+    <style>
+        
+    body {
+    background: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    }
+
+    .product-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    }
+
+    .product-item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+    }
+
+    .product-item:hover {
+    transform: translateY(-5px);
+    }
+
+    .product-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    }
+
+    .product-info {
+    padding: 12px 16px;
+    }
+
+    .product-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+    }
+
+    .product-desc {
+    font-size: 14px;
+    color: #666;
+    margin: 6px 0;
+    }
+
+    .product-price {
+    font-size: 16px;
+    color: #007bff;
+    font-weight: bold;
+    margin: 8px 0;
+    }
+
+    .product-meta {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    }
+
+    .info-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .unselect-btn {
+        background: #eb2514;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .info-btn:hover {
+    background: #1e7e34;
+    }
+
+    .product-dialog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .dialog-content {
+      position: relative;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 0.3s ease;
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #555;
+      transition: color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      color: #d00;
+    }
+
+    .dialog-image {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .dialog-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 10px;
+      color: #222;
+    }
+
+    .dialog-type,
+    .dialog-gender,
+    .dialog-desc,
+    .dialog-price,
+    .dialog-rating,
+    .dialog-stock {
+      font-size: 15px;
+      margin: 6px 0;
+      color: #444;
+    }
+
+    .dialog-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    .delete{
+        visibility: none;
+    }
+
+
+    </style>
+</head>
+<body id="body">
+
+
+
+
+</body>
+<script>
+const products = [{image: "https://img.gkbcdn.com/p/2018-10-09/men-s-fashion-casual-long-sleeve-shirt-white-1571982170637._w500_p1_.jpg", gender: "رجالي", price: 15000, name: "قميص كاجوال أبيض", rating: 4.6, description: "قميص قطني مريح بأكمام طويلة مناسب للصيف والربيع.", id: 1, type: "قميص", stock: 25},{image: "https://activaboualaa.com/cdn/shop/files/PNT24-709-3www.activaboualaa.com.jpg?v=1708528590", gender: "رجالي", price: 22000, name: "بنطال جينز أزرق", rating: 4.8, description: "بنطال جينز عصري بقصة ضيقة يناسب الإطلالات اليومية.", id: 2, type: "بنطال", stock: 15},{image: "https://cdn.salla.sa/jmZVK/9a8116a4-23b7-4906-b521-0abd221c8132-750x1000-ktCKK2PVJqhfeeXqeBCduvJVzdGZUUhHbkbqOxKH.jpg", gender: "نسائي", price: 35000, name: "فستان أسود كلاسيك", rating: 4.9, description: "فستان أنيق للمناسبات الرسمية مصنوع من قماش فاخر.", id: 3, type: "فستان", stock: 7},{image: "https://ae01.alicdn.com/kf/Sb13ca5bd636b411589f31de215a0da022.jpg?width=800&height=800&hash=1600", gender: "رجالي", price: 55000, name: "سترة جلد بني", rating: 4.7, description: "سترة جلد طبيعية أنيقة لفصل الشتاء.", id: 4, type: "سترة", stock: 10},{image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqe07rja4jHHOuxXgGzJMYNj_ejfgQtY68WtR3FKdjhniTwjAPKmInBI1F3OQxyHbCdcY&usqp=CAU", gender: "(Unisex)", price: 18000, name: "حذاء رياضي أبيض", rating: 4.5, description: "حذاء مريح وخفيف مناسب للمشي والجري اليومي.", id: 5, type: "حذاء", stock: 20},{image: "https://cdn.salla.sa/ngvob/a851ee2e-2687-46f4-ba2a-9c06d82588c6-1000x905.79710144928-KzNK8jX4RNL04Oy2xCoQRpm3JNUDfvvPyAUY7j3m.jpg", gender: "(Unisex)", price: 5000, name: "قبعة صيفية", rating: 4.3, description: "قبعة خوص عصرية للحماية من الشمس في فصل الصيف.", id: 6, type: "إكسسوار", stock: 30},] ;
+ selectedProduct = null ;
+ deletedProduct = null ;
+function selectProduct ( product,)
+{
+selectedProduct = product;
+build();
+}
+
+function deleteProduct ( product,)
+{
+deletedProduct = product;
+build();
+}
+
+function unselect ()
+{
+selectedProduct = null;
+build();
+}
+
+ newProductJson = "" ;
+function createProductFromJson ()
+{
+products.push (JSON.parse (document.getElementById("newProductJson").value),);
+newProductJson = "";
+build();
+}
+
+
+var callList = [];
+var inx = 0;
+function caller(fun){
+    callList.push(fun);
+    return inx ++;
+}
+function build(){
+var result = '';
+result += "<h1 >";
+
+result += 'المنتجات';
+result += "</h1>";
+
+result += '';
+result += "<ul class=\"product-list\" >";
+
+for(let product2 of products){
+result += "<li class=\"product-item\" >";
+
+if(deletedProduct != product){
+ result += "<span >";
+
+result += "<div class=\"product-image\" >";
+
+result += "<img src=\"";
+result += product.image;
+result += '"';
+result += " />"
+result += "</div>";
+
+result += "<div class=\"product-info\" >";
+
+result += "<h3 class=\"product-name\" >";
+
+result += product.name;
+
+result += "</h3>";
+
+result += "<p class=\"product-desc\" >";
+
+result += product.description;
+
+result += "</p>";
+
+result += "<p class=\"product-price\" >";
+
+result += product.price;
+
+result += "</p>";
+
+if(selectedProduct == product){
+ result += "<div >";
+
+result += "<button class=\"unselect-btn\" onclick =\"";
+var i = caller(()=>unselect ());
+result += "callList["+i+"]()";
+result += "\" >";
+
+result += 'unselect';
+result += "</button>";
+
+result += "</div>";
+;}
+
+if(selectedProduct != product){
+ result += "<div >";
+
+result += "<button class=\"info-btn\" onclick =\"";
+var i = caller(()=>selectProduct (product,));
+result += "callList["+i+"]()";
+result += "\" >";
+
+result += 'show';
+result += 'info';
+result += "</button>";
+
+result += "<button class=\"info-btn\" onclick =\"";
+var i = caller(()=>deleteProduct (product,));
+result += "callList["+i+"]()";
+result += "\" >";
+
+result += 'DELETE';
+result += "</button>";
+
+result += "<a href=\"";
+result += product.image;
+result += '"';
+result += " target=\"_blank\" >";
+
+result += 'show';
+result += 'in';
+result += 'page';
+result += "</a>";
+
+result += "</div>";
+;}
+
+result += "</div>";
+
+result += "</span>";
+;}
+
+result += "</li>";
+
+}
+
+result += '';
+result += "</ul>";
+
+result += '';
+result += "<div class=\"create-product\" >";
+
+result += "<h2 >";
+
+result += 'Create';
+result += 'Product';
+result += "</h2>";
+
+result += "<textarea id = \"newProductJson\" rows=\"6\" cols=\"60\" placeholder=\"Paste product JSON here\" >";
+
+result += "</textarea>";
+
+result += "<br />"
+result += "<button onclick =\"";
+var i = caller(()=>createProductFromJson ());
+result += "callList["+i+"]()";
+result += "\" >";
+
+result += 'Add';
+result += 'Product';
+result += "</button>";
+
+result += '';
+result += "</div>";
+
+result += '';
+if(selectedProduct){
+ result += "<div class=\"product-dialog\" >";
+
+result += "<div class=\"dialog-content\" >";
+
+result += "<button class=\"close-btn\" onclick =\"";
+var i = caller(()=>unselect ());
+result += "callList["+i+"]()";
+result += "\" >";
+
+result += '✖';
+result += "</button>";
+
+result += "<h2 class=\"dialog-title\" >";
+
+result += selectedProduct.name;
+
+result += "</h2>";
+
+result += "<img src=\"";
+result += selectedProduct.image;
+result += '"';
+result += " class=\"dialog-image\" />"
+result += "<p class=\"dialog-type\" >";
+
+result += 'type:';
+result += selectedProduct.type;
+
+result += "</p>";
+
+result += "<p class=\"dialog-gender\" >";
+
+result += 'gender:';
+result += selectedProduct.gender;
+
+result += "</p>";
+
+result += "<p class=\"dialog-desc\" >";
+
+result += selectedProduct.description;
+
+result += "</p>";
+
+result += "<p class=\"dialog-price\" >";
+
+result += 'price:';
+result += selectedProduct.price;
+
+result += 'sp';
+result += "</p>";
+
+result += "<p class=\"dialog-rating\" >";
+
+result += 'rate:';
+result += selectedProduct.rating;
+
+result += "</p>";
+
+result += "<p class=\"dialog-stock\" >";
+
+result += 'stock:';
+result += selectedProduct.stock;
+
+result += "</p>";
+
+result += "</div>";
+
+result += '';
+result += "</div>";
+;}
+
+result += '';
+
+
+document.getElementById("body").innerHTML = result;
+}
+
+build();
+
+
+</script>
+
+</html>
