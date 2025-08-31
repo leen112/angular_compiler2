@@ -7,7 +7,7 @@ template: `
 
 <ul class="product-list">
 
-    <li *ngFor=let product of products2 class="product-item">
+    <li *ngFor=let product of products class="product-item">
     <span *ngIf=deletedProduct != product>
         <div class="product-image">
             <img [src]=product.image/>
@@ -239,6 +239,7 @@ styles:['
 })
 
 export class AppComponent {
+
     const products = [
      {
         id: 1,
@@ -327,7 +328,7 @@ unselect() {
 
     createProductFromJson() {
         this.products.push(JSON.parse(this.newProductJson))
-        this.newProductJson = "";
+
     }
 
 

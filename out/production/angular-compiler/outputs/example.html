@@ -195,6 +195,7 @@ build();
 function deleteProduct ( product,)
 {
 deletedProduct = product;
+ products = "" ;;
 build();
 }
 
@@ -229,7 +230,7 @@ result += "</h1>";
 result += '';
 result += "<ul class=\"product-list\" >";
 
-for(let product2 of products){
+for(let product of products){
 result += "<li class=\"product-item\" >";
 
 if(deletedProduct != product){
